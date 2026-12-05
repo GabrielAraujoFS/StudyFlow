@@ -2,9 +2,6 @@
 
 **Repositório informado:** https://github.com/GabrielAraujoFS/StudyFlow
 
-## Estado verificado
-
-Em 04/12/2026, a página pública do repositório informava que o repositório estava vazio. Esta preparação foi feita localmente; não houve publicação remota nem criação de commits.
 
 ## Estrutura que deve ser publicada
 
