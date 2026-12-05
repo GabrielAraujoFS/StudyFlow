@@ -1,0 +1,16 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="DejaVu Sans", label="Modelo relacional simplificado - StudyFlow", labelloc=t, fontsize=20];
+  node [shape=record, style="filled", fontname="DejaVu Sans", fontsize=10, color="#cbd5e1", fillcolor="#f8fafc", margin="0.12,0.08"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", arrowsize=0.8];
+  usuario [label="{usuario|PK id\lnome\lemail (UNIQUE)\lsenha_hash\lperfil\lcriado_em\l}", fillcolor="#eef2ff"];
+  disciplina [label="{disciplina|PK id\lFK usuario_id\lnome\ldificuldade\ldesempenho\l}"];
+  atividade [label="{atividade|PK id\lFK disciplina_id\ltitulo / tipo\ldescricao / prazo\ltempo_estimado_min\ldificuldade / concluida\l}"];
+  sessao [label="{sessao_estudo|PK id\lFK atividade_id\ldata_estudo\lminutos_planejados\lminutos_realizados\lconcluida\l}"];
+  disponibilidade [label="{disponibilidade|PK id\lFK usuario_id\ldia_semana\lminutos_disponiveis\lUNIQUE(usuario_id,dia_semana)\l}"];
+  log [label="{registro_operacao|PK id\lFK usuario_id\lacao / entidade\lregistro_id\ldescricao / criado_em\l}"];
+  usuario -> disciplina [label="1 : N"];
+  disciplina -> atividade [label="1 : N"];
+  atividade -> sessao [label="1 : N"];
+  usuario -> disponibilidade [label="1 : N"];
+  usuario -> log [label="1 : N"];
+}

@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.55", ranksep="0.8", fontname="DejaVu Sans", label="Arquitetura lógica do StudyFlow", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#c7d2fe", fillcolor="#eef2ff", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", arrowsize=0.8];
+  user [label="Estudante / Administrador\nNavegador Web", fillcolor="#f8fafc", color="#cbd5e1"];
+  front [label="Frontend\nReact 18 + React Router\nVite · porta 5173"];
+  proxy [label="Proxy Vite\n/api → localhost:8080", fillcolor="#fef3c7", color="#fcd34d"];
+  api [label="Backend REST\nJava 17 · Spring Boot 3.3\nControllers / DTOs / Services"];
+  sec [label="Spring Security\nSessão HTTP · BCrypt · CSRF\nPerfis ESTUDANTE / ADMIN", fillcolor="#fee2e2", color="#fca5a5"];
+  service [label="Serviços de negócio\nConsulta · Auditoria\nPlanejamento / Prioridades"];
+  algo [label="Planejador.java\nAlgoritmo determinístico\nPontuação + distribuição", fillcolor="#dcfce7", color="#86efac"];
+  jpa [label="Spring Data JPA\nHibernate / Repositories"];
+  db [shape=cylinder, label="MySQL 8+\n6 tabelas relacionais", fillcolor="#f1f5f9", color="#94a3b8"];
+  user -> front [label="HTTPS/HTTP"];
+  front -> proxy [label="/api"];
+  proxy -> api [label="JSON"];
+  api -> sec [dir=none];
+  api -> service;
+  service -> algo;
+  service -> jpa;
+  jpa -> db [label="SQL"];
+}

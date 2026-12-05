@@ -1,0 +1,24 @@
+STUDYFLOW — RESULTADOS PARCIAIS DE VERIFICAÇÃO (SPRINT 09)
+
+EXERCÍCIOS EFETIVAMENTE EXECUTADOS NESTE AMBIENTE
+- Frontend: npm test (node --test tests/*.test.mjs)
+  Resultado: 5 testes, 5 aprovados, 0 falhas.
+  Abrangência: serialização de filtros e existência declarada de rotas e menus.
+- Algoritmo Java Planejador: compilação direta com javac + programa PlanejadorRegression.java.
+  Resultado: 3 assertivas, 3 aprovadas (prioridade, soma de minutos alocados e nenhum minuto restante).
+
+PREPARADOS, MAS NÃO EXECUTADOS
+- Maven / JUnit do backend: sem Maven instalado no ambiente de preparação.
+- Compilação completa Spring Boot: sem Maven e MySQL disponíveis neste ambiente.
+- npm run build / Vite: dependências não disponíveis integralmente no ambiente de preparação.
+- E2E no navegador, autorização real, CSRF, persistência e CSV aberto em planilha: não executados.
+
+Não interpretar testes estruturais como testes reais de navegação ou integração.
+É obrigatório validar o projeto na máquina da equipe, preencher a matriz de testes
+em TESTES_E_CORRECOES.md e anexar evidências antes da homologação.
+
+Reproduzir teste do algoritmo manualmente:
+  mkdir classes
+  javac -d classes backend/src/main/java/com/studyflow/service/Planejador.java
+  javac -cp classes -d classes scripts/PlanejadorRegression.java
+  java -cp classes PlanejadorRegression

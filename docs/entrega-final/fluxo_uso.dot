@@ -1,0 +1,14 @@
+digraph Flow {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.45", fontname="DejaVu Sans", label="Fluxo recomendado de uso", labelloc=t, fontsize=20];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#c7d2fe", fillcolor="#eef2ff", margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#64748b", arrowsize=0.75];
+ a [label="1. Criar conta / entrar"];
+ b [label="2. Cadastrar disciplinas\n(dificuldade e desempenho)"];
+ c [label="3. Cadastrar atividades\n(tipo, prazo, tempo e dificuldade)"];
+ d [label="4. Informar disponibilidade\n(minutos por dia)"];
+ e [label="5. Gerar planejamento\n(prioridades e sessões)", fillcolor="#dcfce7", color="#86efac"];
+ f [label="6. Concluir sessões\ne acompanhar progresso"];
+ g [label="7. Consultar dashboard, relatórios\ne exportar CSV"];
+ h [label="8. Consultar histórico"];
+ a -> b -> c -> d -> e -> f -> g -> h;
+}

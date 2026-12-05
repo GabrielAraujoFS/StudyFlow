@@ -1,0 +1,35 @@
+STUDYFLOW — SPRINT 10 / RELEASE CANDIDATE RC 1
+Data da preparação: 04/12/2026
+Grupo: 38 | Turma: 8NB
+
+VERIFICAÇÕES EXECUTADAS NESTA PREPARAÇÃO
+
+1) Frontend — Node.js Test Runner
+Comando: node --test tests/*.test.mjs
+Resultado: 5 testes aprovados, 0 falhas.
+Cobertura: serialização dos filtros; omissão de parâmetros vazios; registro estrutural das rotas; proteção estrutural da rota administrativa; navegação geral.
+
+2) Algoritmo de planejamento — Java
+Comando equivalente:
+  javac -d /tmp/studyflow-java-test backend/src/main/java/com/studyflow/service/Planejador.java scripts/PlanejadorRegression.java
+  java -cp /tmp/studyflow-java-test PlanejadorRegression
+Resultado: 3 verificações diretas aprovadas (pontuação de prioridade, distribuição de minutos e ausência de minutos não alocados com capacidade suficiente).
+
+VERIFICAÇÕES NÃO EXECUTADAS / PENDENTES
+
+3) Backend JUnit
+Comando: cd backend && mvn test
+Situação: não executado nesta preparação porque Maven não está instalado no ambiente.
+
+4) Build de produção do frontend
+Comandos: cd frontend && npm ci && npm run build
+Situação: não confirmado. A instalação npm ci excedeu o tempo disponível e não foi concluída.
+
+5) Integração com MySQL 8+
+Situação: pendente de execução no servidor MySQL da equipe. O cliente MySQL e um servidor de banco não estavam disponíveis neste ambiente.
+
+6) Homologação visual/manual
+Situação: pendente de execução pela equipe no navegador. É necessário capturar as telas reais e percorrer os fluxos principais.
+
+IMPORTANTE
+Os resultados aprovados acima correspondem somente aos comandos efetivamente executados. Os cenários pendentes não devem ser apresentados como aprovados. Preencher data, responsável, resultado e evidências após a execução no ambiente da equipe.

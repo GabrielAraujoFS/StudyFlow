@@ -1,0 +1,30 @@
+RESULTADOS DA REVISÃO E VALIDAÇÃO — STUDYFLOW
+Grupo 38 | Turma 8NB | UNINASSAU Recife | Semestre 2026.2
+Data da preparação: 04/12/2026
+
+ESCOPO DA REVISÃO
+Foram inspecionados frontend React, rotas, componentes principais, API Spring Boot, DTOs, serviços, entidades JPA, configuração de segurança, schema SQL, documentação da API, README e testes disponíveis.
+
+AJUSTES APLICADOS
+1. Removido o fallback de senha root em backend/src/main/resources/application.properties. DB_PASSWORD agora usa valor padrão vazio.
+2. Atualizado .gitignore para excluir arquivos .env/.env.*, logs, builds e temporários.
+3. Removidos estado ok, referência residual ao setter e bloco sem uso em frontend/src/pages/Auth.jsx.
+4. Atualizado README com instalação, variáveis de ambiente e referências à documentação final.
+
+VERIFICAÇÕES EXECUTADAS
+- Frontend: node --test tests/*.test.mjs — 5 aprovados, 0 falhas.
+- Algoritmo: compilação direta de Planejador.java + PlanejadorRegression.java — 3 verificações aprovadas (pontuação, distribuição e alocação sem sobra quando há capacidade suficiente).
+- OpenAPI: YAML validado sintaticamente com PyYAML.
+
+VERIFICAÇÕES PENDENTES / NÃO CONFIRMADAS
+- mvn test: não executado; Maven não estava instalado no ambiente de preparação.
+- npm ci e npm run build: não confirmados; a instalação de dependências excedeu o tempo disponível.
+- Banco MySQL 8+: execução do schema, persistência, integração e fluxos completos pendentes.
+- Homologação visual no navegador: pendente. As imagens nos manuais são esquemáticas e estão explicitamente marcadas como ilustrativas.
+- Capturas de tela reais e evidências operacionais precisam ser inseridas pela equipe após homologação.
+
+GITHUB
+A página pública do repositório informado estava vazia na verificação de 04/12/2026. Nenhum commit ou push foi realizado nesta preparação. O pacote local contém README, dependências, documentação, schema e código; publicar é uma ação que requer integrante com permissão no GitHub.
+
+CONCLUSÃO
+A revisão estática e os testes independentes executados foram concluídos. A entrega ainda deve ser tratada como candidata à homologação até que a equipe execute os testes Maven, build do frontend, integração MySQL e validação manual dos fluxos.

@@ -1,0 +1,369 @@
+openapi: 3.1.0
+info:
+  title: StudyFlow API
+  version: 1.0.0-rc1
+  description: >-
+    API REST do StudyFlow. Para operações de escrita, obtenha um token em
+    GET /api/auth/csrf e envie o token no cabeçalho indicado pela resposta.
+servers:
+  - url: http://localhost:8080
+    description: Ambiente local
+security:
+  - sessionCookie: []
+paths:
+  /api/auth/csrf:
+    get:
+      security: []
+      summary: Obtém token CSRF
+      responses:
+        '200':
+          description: Token e nome do cabeçalho para operações de escrita.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  headerName: { type: string }
+                required: [token, headerName]
+  /api/auth/register:
+    post:
+      security: []
+      summary: Cadastra estudante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegistroRequest' }
+      responses:
+        '201': { description: Usuário criado como ESTUDANTE. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/auth/login:
+    post:
+      security: []
+      summary: Autentica usuário e cria sessão
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200': { description: Usuário autenticado; cookie de sessão definido. }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/auth/logout:
+    post:
+      summary: Encerra sessão
+      responses:
+        '204': { description: Sessão invalidada. }
+  /api/auth/me:
+    get:
+      summary: Retorna usuário autenticado
+      responses:
+        '200': { description: Dados do usuário autenticado. }
+  /api/disciplinas:
+    get:
+      summary: Lista disciplinas do usuário
+      responses:
+        '200': { description: Lista de disciplinas. }
+    post:
+      summary: Cadastra disciplina
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DisciplinaRequest' }
+      responses:
+        '201': { description: Disciplina criada. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/disciplinas/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Consulta disciplina
+      responses:
+        '200': { description: Disciplina encontrada. }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      summary: Atualiza disciplina
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DisciplinaRequest' }
+      responses:
+        '200': { description: Disciplina atualizada. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    delete:
+      summary: Exclui disciplina e registros dependentes
+      responses:
+        '204': { description: Disciplina removida. }
+  /api/atividades:
+    get:
+      summary: Pesquisa atividades com filtros
+      parameters:
+        - { name: busca, in: query, schema: { type: string } }
+        - { name: disciplinaId, in: query, schema: { type: integer, format: int64 } }
+        - { name: tipo, in: query, schema: { $ref: '#/components/schemas/TipoAtividade' } }
+        - { name: situacao, in: query, schema: { $ref: '#/components/schemas/SituacaoAtividade', default: TODAS } }
+        - { name: inicio, in: query, schema: { type: string, format: date } }
+        - { name: fim, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: Lista filtrada de atividades. }
+    post:
+      summary: Cadastra atividade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AtividadeRequest' }
+      responses:
+        '201': { description: Atividade criada. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/atividades/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Consulta atividade
+      responses:
+        '200': { description: Atividade encontrada. }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      summary: Atualiza atividade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AtividadeRequest' }
+      responses:
+        '200': { description: Atividade atualizada. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    delete:
+      summary: Exclui atividade
+      responses:
+        '204': { description: Atividade removida. }
+  /api/atividades/{id}/concluida:
+    patch:
+      summary: Conclui ou reabre atividade
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - name: valor
+          in: query
+          schema: { type: boolean, default: true }
+      responses:
+        '200': { description: Atividade atualizada. }
+  /api/disponibilidade:
+    get:
+      summary: Consulta disponibilidade semanal
+      responses:
+        '200': { description: Lista dos sete dias da semana. }
+    put:
+      summary: Salva disponibilidade semanal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DisponibilidadeRequest' }
+      responses:
+        '200': { description: Disponibilidade atualizada. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/planejamento/prioridades:
+    get:
+      summary: Lista prioridades das atividades pendentes
+      responses:
+        '200': { description: Ranking de prioridades. }
+  /api/planejamento/gerar:
+    post:
+      summary: Gera sessões de estudo
+      responses:
+        '200': { description: Planejamento e avisos de tempo não alocado. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/planejamento:
+    get:
+      summary: Lista sessões de estudo
+      responses:
+        '200': { description: Sessões do usuário autenticado. }
+  /api/sessoes/{id}/concluir:
+    patch:
+      summary: Conclui sessão de estudo
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConcluirSessaoRequest' }
+      responses:
+        '200': { description: Sessão concluída. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/progresso:
+    get:
+      summary: Consulta indicadores de progresso
+      responses:
+        '200': { description: Indicadores gerais e por disciplina. }
+  /api/recomendacoes:
+    get:
+      summary: Consulta recomendações de estudo
+      responses:
+        '200': { description: Lista de recomendações. }
+  /api/relatorios:
+    get:
+      summary: Consulta relatório consolidado
+      parameters:
+        - { name: busca, in: query, schema: { type: string } }
+        - { name: disciplinaId, in: query, schema: { type: integer, format: int64 } }
+        - { name: tipo, in: query, schema: { $ref: '#/components/schemas/TipoAtividade' } }
+        - { name: situacao, in: query, schema: { $ref: '#/components/schemas/SituacaoAtividade', default: TODAS } }
+        - { name: inicio, in: query, schema: { type: string, format: date } }
+        - { name: fim, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: Indicadores, resumos, atividades e sessões. }
+  /api/relatorios/exportar.csv:
+    get:
+      summary: Exporta atividades ou sessões em CSV
+      parameters:
+        - name: formato
+          in: query
+          schema: { type: string, enum: [atividades, sessoes], default: atividades }
+        - { name: busca, in: query, schema: { type: string } }
+        - { name: disciplinaId, in: query, schema: { type: integer, format: int64 } }
+        - { name: tipo, in: query, schema: { $ref: '#/components/schemas/TipoAtividade' } }
+        - { name: situacao, in: query, schema: { $ref: '#/components/schemas/SituacaoAtividade', default: TODAS } }
+        - { name: inicio, in: query, schema: { type: string, format: date } }
+        - { name: fim, in: query, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: Arquivo CSV UTF-8 com BOM e separador ponto e vírgula.
+          content:
+            text/csv:
+              schema: { type: string }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /api/historico:
+    get:
+      summary: Consulta histórico de operações
+      parameters:
+        - { name: busca, in: query, schema: { type: string } }
+        - { name: acao, in: query, schema: { type: string } }
+        - { name: inicio, in: query, schema: { type: string, format: date } }
+        - { name: fim, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: Histórico isolado por usuário (até 500 registros). }
+  /api/admin/usuarios:
+    get:
+      summary: Lista usuários
+      description: Requer perfil ADMIN vigente no banco.
+      responses:
+        '200': { description: Lista de usuários sem senha ou hash. }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/admin/usuarios/{id}/perfil:
+    patch:
+      summary: Altera perfil de usuário
+      description: Não permite alterar o próprio perfil nem remover o último administrador.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                perfil: { type: string, enum: [ESTUDANTE, ADMIN] }
+              required: [perfil]
+      responses:
+        '200': { description: Perfil atualizado. }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: JSESSIONID
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+  responses:
+    BadRequest:
+      description: Dados inválidos ou regra de negócio não atendida.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+    Unauthorized:
+      description: Sessão ausente ou credenciais incorretas.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+    Forbidden:
+      description: Usuário sem permissão para o recurso.
+    NotFound:
+      description: Registro não encontrado ou fora do escopo do usuário.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Erro' }
+  schemas:
+    Erro:
+      type: object
+      properties:
+        erro: { type: string }
+        campos:
+          type: object
+          additionalProperties: { type: string }
+      required: [erro]
+    RegistroRequest:
+      type: object
+      properties:
+        nome: { type: string, maxLength: 100 }
+        email: { type: string, format: email, maxLength: 150 }
+        senha: { type: string, minLength: 6, maxLength: 72 }
+      required: [nome, email, senha]
+    LoginRequest:
+      type: object
+      properties:
+        email: { type: string, format: email }
+        senha: { type: string }
+      required: [email, senha]
+    DisciplinaRequest:
+      type: object
+      properties:
+        nome: { type: string, maxLength: 100 }
+        dificuldade: { type: integer, minimum: 1, maximum: 5 }
+        desempenho: { type: number, minimum: 0, maximum: 10 }
+      required: [nome, dificuldade, desempenho]
+    TipoAtividade:
+      type: string
+      enum: [PROVA, TRABALHO, TAREFA, OUTRO]
+    SituacaoAtividade:
+      type: string
+      enum: [TODAS, PENDENTE, CONCLUIDA, ATRASADA]
+    AtividadeRequest:
+      type: object
+      properties:
+        disciplinaId: { type: integer, format: int64 }
+        titulo: { type: string, maxLength: 150 }
+        tipo: { $ref: '#/components/schemas/TipoAtividade' }
+        descricao: { type: [string, 'null'], maxLength: 1000 }
+        prazo: { type: string, format: date }
+        tempoEstimadoMin: { type: integer, minimum: 15, maximum: 6000 }
+        dificuldade: { type: integer, minimum: 1, maximum: 5 }
+      required: [disciplinaId, titulo, tipo, prazo, tempoEstimadoMin, dificuldade]
+    DisponibilidadeItem:
+      type: object
+      properties:
+        diaSemana: { type: integer, minimum: 1, maximum: 7 }
+        minutosDisponiveis: { type: integer, minimum: 0, maximum: 1440 }
+      required: [diaSemana, minutosDisponiveis]
+    DisponibilidadeRequest:
+      type: object
+      properties:
+        itens:
+          type: array
+          items: { $ref: '#/components/schemas/DisponibilidadeItem' }
+          minItems: 1
+      required: [itens]
+    ConcluirSessaoRequest:
+      type: object
+      properties:
+        minutosRealizados: { type: integer, minimum: 0, maximum: 1440 }
